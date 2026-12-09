@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="siteheader">
+        <a href="" class="logo">Clinic Booking</a>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="#home">Book</a></li>
+                <li><a href="#home">Contact</a></li>
+                <li><a href="#home">Staff Login</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <div class="booking-details">
+        <h2>Book an appointment</h2>
+        <h4>Pick a doctor, a day, and a time.</h4><br>
+
+        <h3>Pick a doctor</h3><br>
+        <div class="radio-box-group">
+            <div class="radio-box">
+                <input type="radio" id="doctor_1" name="doc" value="generalprac">
+                <label for="doctor_1">
+                    <strong>Doctor 1 Name</strong>
+                    <span>Available hours:.../...</span>
+                </label>
+            </div>
+
+            <div class="radio-box">
+                <input type="radio" id="doctor_2" name="doc" value="derma">
+                <label for="doctor_2">
+                    <strong>Doctor 2 Name</strong>
+                    <span>Available hours:.../...</span>
+                </label>
+            </div>
+
+            <div class="radio-box">
+                <input type="radio" id="doctor_3" name="doc" value="docjob3">
+                <label for="doctor_3">
+                    <strong>Doctor 3 Name</strong>
+                    <span>Available hours:.../...</span>
+                </label>
+            </div>
+
+            <div class="radio-box">
+                <input type="radio" id="doctor_4" name="doc" value="docjob4">
+                <label for="doctor_4">
+                    <strong>Doctor 4 Name</strong>
+                    <span>Available hours:.../...</span>
+                </label>
+            </div>
+
+        </div>
+
+        <br><h3>Pick a date</h3><br>
+        
+        
+        <div class="date-selection"></div>
+
+        <h3>Available time slots:</h3>
+        <div class="time-selection"></div>
+
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
