@@ -151,6 +151,7 @@ img.right-side-hero-img {
 }
 
 .aboutsection {
+    
     min-height: auto;
     background-color: #495B7D ;
     background-size: cover;
@@ -206,13 +207,76 @@ img.right-side-hero-img {
 
 img.left-side-hero-img {
     width: 100%;
-    max-width: 260px;
-    aspect-ratio: 1 / 1;
+    max-width: 400px;
+    aspect-ratio: 2 / 1.5;
     object-fit: cover;
     border-radius: 12px;
     display: block;
     margin: 0 auto;
 }
+
+
+.OurDocs {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background-color: #23354D;
+    color: #d6e1f0;
+}
+
+.docsinfo {
+    display: flex;
+    gap: 20px;
+    padding-inline: 20px;
+    color: #20252d;
+}
+
+.doctorsicon {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    text-align: center;
+    align-items: center;
+    border-radius: 12px;
+
+    flex: 1;
+    min-width: 0;
+    border: #02122F 2px solid;
+    background-color: #fcfaf2;
+}
+
+
+
+
+
+.dociconimg {
+    width: 70px;
+    height: 70px;
+    
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.footer {
+    background-color: #02122F;
+    color: #91939b;
+    display: flex;
+    padding: 10px;
+    padding-inline: 5%;
+    justify-content: space-between;
+}
+
+.footercol{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
 
 
 
@@ -227,6 +291,14 @@ img.left-side-hero-img {
     .right-about-section {
         flex: none;
         width: 100%;
+    }
+
+    .docsinfo {
+        flex-direction: column;
+    }
+
+    .footer {
+        flex-direction: column;
     }
 }
 
