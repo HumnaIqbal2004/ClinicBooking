@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="shared-style.css">
-    <link rel="stylesheet" href="shared-style.css">
+    <link rel="stylesheet" href="booking.css">
 </head>
 <body>
     <header class="siteheader">
@@ -21,6 +21,99 @@
         </nav>
     </header>
 <body>
+
+    <section class="main-booking">
+        <div class="booking-intro">
+            <h1>Book an appointment</h1>
+            <p>Choose a doctor, and a data to view the available time slots.</p>
+            <p>Then go ahead and fill in your details.</p>
+
+        </div>
+
+        <div class="booking-form">
+            <div class="booking-form-left">
+                <div class="booking-doctor">
+                    <label for="doctors">1.Chose a doctors:</label>
+                    <select id="doctors" name="doctor" class="custom-select">
+                        <option value="default">-------</option>
+                        <option value="doctor1">Doctor1</option>
+                        <option value="doctor2">Doctor2</option>
+                        <option value="doctor3">Doctor3</option>
+                        <option value="doctor4">Doctor4</option>
+                    </select>
+                    
+
+                </div>
+
+                <div class="booking-date">
+                    <label for="dates">2.Choose a date:</label>
+                    <input type="date" id="selected-date" name="selected-date">
+
+                </div>
+
+                <div class="booking-time">
+                    <label for="time-slots-grid">3. Choose a time:</label>
+
+                    <div class="time-slots-grid">
+                        <button type="button" class="time-slot">TIME</button>
+                        <button type="button" class="time-slot">TIME</button>
+                        <button type="button" class="time-slot">TIME</button>
+                        <button type="button" class="time-slot">TIME</button>
+                        <button type="button" class="time-slot">TIME</button>
+                        <button type="button" class="time-slot">TIME</button>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-form-right">
+
+                <div class="booking-user-form">
+                    <label for="fullname">Full Name:</label>
+                    <input id="fullname">
+
+                    <label for="phonenum">Phone Number:</label>
+                    <input id="phonenum">
+
+                    <label for="email">Email:</label>
+                    <input id="email">
+
+                    <label for="reason">Reason for visit:</label>
+                    <textarea id="reason"></textarea>
+
+
+
+
+                </div>
+
+                <div class="booking-summary">
+                    <h3>Booking details</h3>
+                    <p>Doctor:</p>
+                    <p>Date:</p>
+                    <p>Time:</p>
+                    <p>Patient Name:</p>
+                </div>
+
+                <button class="confirm-btn">Confirm Booking</button>
+                
+                
+            </div>
+
+
+
+
+        </div>
+
+
+
+
+
+
+
+    </section>
     
 
 
