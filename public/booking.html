@@ -13,10 +13,10 @@
 
         <nav class="main-nav">
             <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#ourdoctors">Our Doctors</a></li>
-                <li><a href="#book_appointment" class="book_appointment">Book Appointment</a></li>
-                <li><a href="#staff_login" class="staff_login">Staff Login</a></li>
+                <li><a href="main.html#about">About</a></li>
+                <li><a href="main.html#ourdoctors">Our Doctors</a></li>
+                <li><a href="booking.html" class="book_appointment">Book Appointment</a></li>
+                <li><a href="staff-login.html" class="staff_login">Staff Login</a></li>
             </ul>
         </nav>
     </header>
@@ -36,10 +36,7 @@
                     <label for="doctors">1.Chose a doctors:</label>
                     <select id="doctors" name="doctor" class="custom-select">
                         <option value="default">-------</option>
-                        <option value="doctor1">Doctor1</option>
-                        <option value="doctor2">Doctor2</option>
-                        <option value="doctor3">Doctor3</option>
-                        <option value="doctor4">Doctor4</option>
+                        
                     </select>
                     
 
@@ -47,7 +44,7 @@
 
                 <div class="booking-date">
                     <label for="dates">2.Choose a date:</label>
-                    <input type="date" id="selected-date" name="selected-date">
+                    <input type="date" id="selecteddate" name="selected-date">
 
                 </div>
 
@@ -91,10 +88,10 @@
 
                 <div class="booking-summary">
                     <h3>Booking details</h3>
-                    <p>Doctor:</p>
-                    <p>Date:</p>
-                    <p>Time:</p>
-                    <p>Patient Name:</p>
+                    <p id="chosendoc">Doctor:</p>
+                    <p id="chosendate">Date:</p>
+                    <p id="chosentime">Time:</p>
+                    <p id="chosenname">Patient Name:</p>
                 </div>
 
                 <button class="confirm-btn">Confirm Booking</button>
@@ -149,6 +146,8 @@
             </div>
         
     </footer>
+
+    <script src="booking.js"></script
 </body>
 
 
