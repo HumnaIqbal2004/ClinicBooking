@@ -33,7 +33,7 @@ app.get('/api/doctors', (req, res) => {
 });
 
 app.get('/api/doctor_schedule', (req, res) => {
-  db.all('SELECT * FROM doctors', (err, rows) => {
+  db.all('SELECT * FROM doctors_schedule', (err, rows) => {
     if(err) {
       return res.status(500).json({ error: err.message });
     }

@@ -7,31 +7,21 @@ const chosendate = document.getElementById('chosendate');
 const fullname = document.getElementById('fullname');
 const chosenname = document.getElementById('chosenname');
 
-const chosetime = document.getElementById('chosentime');
+const chosentime = document.getElementById('chosentime');
 const timeGrid = document.getElementById('time-slots-grid');
 
-let allSchedule = [];
+let allSchedules = [];
 
 
 
-doctorSelect.addEventListener('change', function() {
-    chosenDoc.textContent = `Doctor: ${doctorSelect.value}`
-});
 
-selecteddate.addEventListener('change', function() {
-    chosendate.textContent = `Date: ${selecteddate.value}`
-});
-
-fullname.addEventListener('input', function() {
-    chosenname.textContent = `Patient Name: ${fullname.value}`
-})
 
 fetch('/api/doctors')
     .then(res => res.json())
     .then(doctors => {
         doctors.forEach (doc => {
             const option = document.createElement('option');
-            option.value = doc.Name;
+            option.value = doc.doctorID;
             option.textContent = doc.Name;
             doctorSelect.appendChild(option);
         });
@@ -40,16 +30,16 @@ fetch('/api/doctors')
 fetch('/api/doctor_schedule')
     .then(res => res.json())
     .then(schedules => {
-        allSchedule = schedules
+        allSchedules = schedules
     });
 
 function toMinutes(timeStr) {
-    const [hour, mins] = timeStr.split(':').map(Number);
+    const [hours, mins] = timeStr.split(':').map(Number);
     return hours * 60 + mins;
 }
 
 function toTimeString(totalMins) {
-    const hours = String(Math.floor(totalMinus / 60)).padStart(2, '0');
+    const hours = String(Math.floor(totalMins / 60)).padStart(2, '0');
     const mins = String(totalMins % 60).padStart(2, '0');
     return `${hours}:${mins}`;
 }
@@ -60,16 +50,16 @@ function updateTimeSlots() {
     const doctorID = Number(doctorSelect.value);
     const dateValue = selecteddate.value;
 
-    if (!doctorId || !dateValue) {
-        timeGrid.innerHTML = <p>Please chose both a doctor and a date.</p>;
+    if (!doctorID || !dateValue) {
+        timeGrid.innerHTML = `<p>Please chose both a doctor and a date.</p>`;
         return;
     }
 
-    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturdays'];
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const dayName = days[new Date(dateValue + 'T00:00:00').getDay()];
 
     const schedule = allSchedules.find(
-        s => s.doctorID === doctorID && s.Work_days === dayName
+        s => s.DoctorID === doctorID && s.Work_days === dayName
     );
 
     if (!schedule) {
@@ -88,7 +78,31 @@ function updateTimeSlots() {
         btn.className = 'time-slot';
         btn.textContent = timeText;
 
+        btn.addEventListener('click', function () {
+            chosentime.textContent = `Time: ${timeText}`;
+        });
+
+        timeGrid.appendChild(btn);
+
 
     }
 }
+
+doctorSelect.addEventListener('change', function() {
+    const selectedText = doctorSelect.options[doctorSelect.selectedIndex].textContent;
+    chosenDoc.textContent = `Doctor: ${selectedText}`;
+    updateTimeSlots();
+});
+
+selecteddate.addEventListener('change', function() {
+    chosendate.textContent = `Date: ${selecteddate.value}`
+    updateTimeSlots();
+});
+
+fullname.addEventListener('input', function() {
+    chosenname.textContent = `Patient Name: ${fullname.value}`
+})
+
+
+
 
