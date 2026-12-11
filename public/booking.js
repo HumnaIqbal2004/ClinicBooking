@@ -12,7 +12,13 @@ const timeGrid = document.getElementById('time-slots-grid');
 
 let allSchedules = [];
 
+let bookedSlots = [];
 
+fetch('/api/booked-slots')
+    .then(res => res.json())
+    .then(slots => {
+        bookedSlots = slots;
+    });
 
 
 
@@ -21,7 +27,7 @@ fetch('/api/doctors')
     .then(doctors => {
         doctors.forEach (doc => {
             const option = document.createElement('option');
-            option.value = doc.doctorID;
+            option.value = doc.DoctorID;
             option.textContent = doc.Name;
             doctorSelect.appendChild(option);
         });
@@ -78,11 +84,31 @@ function updateTimeSlots() {
         btn.className = 'time-slot';
         btn.textContent = timeText;
 
-        btn.addEventListener('click', function () {
+        const isBooked = bookedSlots.some(
+            slots =>
+                slots.DoctorID === doctorID &&
+            slots.Appointment_date === dateValue &&
+            slots.Time_slot === timeText
+        );
+
+        if (isBooked) {
+            btn.disabled = true;
+        } else {
+
+            btn.addEventListener('click', function () {
+            
+            document.querySelectorAll('.time-slot').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
             chosentime.textContent = `Time: ${timeText}`;
         });
+    }
+
+
+        
 
         timeGrid.appendChild(btn);
+
+        
 
 
     }

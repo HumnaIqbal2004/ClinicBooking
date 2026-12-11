@@ -33,11 +33,23 @@ app.get('/api/doctors', (req, res) => {
 });
 
 app.get('/api/doctor_schedule', (req, res) => {
-  db.all('SELECT * FROM doctors_schedule', (err, rows) => {
+  db.all('SELECT * FROM doctor_schedule', (err, rows) => {
     if(err) {
       return res.status(500).json({ error: err.message });
     }
 
     res.json(rows)
   })
+});
+
+app.get('/api/booked-slots', (req, res) => {
+  db.all(
+    "SELECT DoctorID, Appointment_date, Time_slot FROM appointments WHERE Status != 'Cancelled'",
+    (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(rows);
+    }
+  );
 });

@@ -91,6 +91,22 @@
     text-align: center;
 }
 
+.time-slot:hover {
+    background: #495B7D;
+}
+
+.time-slot.selected {
+    background: #2f3133;
+}
+
+.time-slot:disabled {
+    background: #ccc;
+    color: #777;
+    border-color: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
 
 .booking-summary {
     background-color: #495B7D;
