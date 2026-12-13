@@ -33,6 +33,7 @@
         <div class="booking-form">
             <div class="booking-form-left">
                 <div class="booking-doctor">
+                    <p id="dbtest"></p>
                     <label for="doctors">1.Chose a doctors:</label>
                     <select id="doctors" name="doctor" class="custom-select">
                         <option value="default">-------</option>
@@ -43,16 +44,17 @@
                 </div>
 
                 <div class="booking-date">
-                    <label for="dates">2.Choose a date:</label>
+                    <label for="selecteddate">2.Choose a date:</label>
                     <input type="date" id="selecteddate" name="selected-date">
 
                 </div>
 
                 <div class="booking-time">
                     <label for="time-slots-grid">3. Choose a time:</label>
+                    
 
                     <div class="time-slots-grid" id="time-slots-grid">
-                        <p>Please pick a doctor and a date.</p>
+                        <p id="instructions">Please pick a doctor and a date.</p>
                     </div>
 
 
@@ -89,7 +91,10 @@
                     <p id="chosenname">Patient Name:</p>
                 </div>
 
-                <button class="confirm-btn">Confirm Booking</button>
+                <button class="confirm-btn" id="confirm-btn">Confirm Booking</button>
+
+                <p id="booking-result"></p>
+                
                 
                 
             </div>

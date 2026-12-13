@@ -1,55 +1,58 @@
 const express = require('express');
-const app = express();
-const path = require('path');
-const sqlite3 = require('sqlite3');
-let sql;
-app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
-
-
-
-
-let db  = new sqlite3.Database('clinic.db', sqlite3.OPEN_READWRITE, (err) => {
-  if (err) {
-    console.log("Error Occurred - " + err.message);
-  } else {
-    console.log("DataBase Connected");
-  }
-});
-app.use(express.static(path.join(__dirname, 'public')));
-
-app.listen(4000 , ()=>{
-    console.log("Server started");
+const app = express()
+const port = 3000
+const database = require('better-sqlite3')
+const db = new database('clinic.db', {
+    readonly: false,
+    fileMustExist: true,
+    timeout: 5000,
+    verbose: console.log
 });
 
-app.get('/api/doctors', (req, res) => {
-  db.all('SELECT * FROM doctors', (err, rows) => {
-    if(err) {
-      return res.status(500).json({ error: err.message });
+app.get('/', (req, res) => {
+    res.send('Hello World!')
+});
+
+app.use(express.static('public'));
+
+app.get('/api/doctors', (req, res) => { //setting up route with doctors in sqlite
+    try {
+        const doctorresponse = db.prepare('SELECT * FROM doctors').all();
+        res.json(doctorresponse);
+
     }
 
-    res.json(rows)
-  })
+    catch(error) {
+        res.status(500).json({ error : error.message });
+    }
 });
 
 app.get('/api/doctor_schedule', (req, res) => {
-  db.all('SELECT * FROM doctor_schedule', (err, rows) => {
-    if(err) {
-      return res.status(500).json({ error: err.message });
+    try {
+        const scheduleres = db.prepare('SELECT DoctorId, Work_days, Start_time, End_time FROM doctor_schedule').all()
+        res.json(scheduleres)
     }
 
-    res.json(rows)
-  })
+    catch(error) {
+        res.status(500).json({ error : error.message });
+    }
+
 });
 
-app.get('/api/booked-slots', (req, res) => {
-  db.all(
-    "SELECT DoctorID, Appointment_date, Time_slot FROM appointments WHERE Status != 'Cancelled'",
-    (err, rows) => {
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-      res.json(rows);
+app.get('/api/appointments', (req, res) => {
+    try {
+        const appointmentres = db.prepare('SELECT DoctorID, Appointment_date, Time_slot FROM appointments WHERE Status = "Scheduled"').all()
+        res.json(appointmentres)
     }
-  );
+
+    catch(error) {
+        res.status(500).json({ error : error.message });
+    }
+
 });
+
+
+
+app.listen(port, () => {
+    console.log(`Example app listening at port ${port}`)
+})
