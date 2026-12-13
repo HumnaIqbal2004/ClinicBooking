@@ -29,7 +29,7 @@ app.get('/api/doctors', (req, res) => { //setting up route with doctors in sqlit
 
 app.get('/api/doctor_schedule', (req, res) => {
     try {
-        const scheduleres = db.prepare('SELECT DoctorId, Work_days, Start_time, End_time FROM doctor_schedule').all()
+        const scheduleres = db.prepare('SELECT DoctorID, Work_days, Start_time, End_time FROM doctor_schedule').all()
         res.json(scheduleres)
     }
 
@@ -41,7 +41,7 @@ app.get('/api/doctor_schedule', (req, res) => {
 
 app.get('/api/appointments', (req, res) => {
     try {
-        const appointmentres = db.prepare('SELECT DoctorID, Appointment_date, Time_slot FROM appointments WHERE Status = "Scheduled"').all()
+        const appointmentres = db.prepare(`SELECT DoctorID, Appointment_date, Time_slot,Status FROM appointments WHERE Status = 'Scheduled'`).all()
         res.json(appointmentres)
     }
 

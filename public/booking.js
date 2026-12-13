@@ -76,43 +76,74 @@ async function loaddocinfo() {
 const doctorschedules = await fetch('/api/doctor_schedule')
 doctorscheduleresults = await doctorschedules.json()
 
+const bookedappointment = await fetch('/api/appointments')
+bookedappointmentresults = await bookedappointment.json()
+
 
 
 function loadtimeslots() {
     if (dateselected.value !== "" && doctorselected.value !== "" && doctorselected.value !== "default")
     {
         const doctorschd = doctorscheduleresults.find(row => (row.DoctorID == doctorselected.value && row.Work_days == weekday(dateselected.value)))
+        const grid = document.getElementById('time-slots-grid')
+        const instructions = document.getElementById('instructions')
         if (doctorschd) {
             console.log("Doctor works on this day")
             const slots = toMinutes(doctorschd.Start_time, doctorschd.End_time)
+            grid.textContent = ""
+            instructions.textContent = ""
+
+            
 
             for (const slot of slots) {
-                grid = document.getElementById('time-slots-grid')
+                const bookedappts = bookedappointmentresults.find(row => (row.Time_slot == slot && row.DoctorID == doctorselected.value && row.Appointment_date == dateselected.value))
+
+                if(bookedappts) {
+                    
+                    const myButton = document.createElement('button')
+                
+                    
+                    myButton.textContent = slot;
+                    myButton.classList.add('time-slot');
+                    myButton.disabled = true;
+                    grid.appendChild(myButton);
+                }
+                
+                else {
+                
                 const myButton = document.createElement('button')
                 
-                document.getElementById('instructions').textContent= ""
+                instructions.textContent = ""
                 myButton.textContent = slot;
                 myButton.classList.add('time-slot');
                 grid.appendChild(myButton);
-                ;
+                
+                document.getElementById('chosentime').textContent = `Time:`
+                myButton.addEventListener('click', () => {
+                    for (const mybtn of grid.querySelectorAll('.time-slot'))
+                        mybtn.classList.remove('selected')
+                    myButton.classList.add('selected')
+                    document.getElementById('chosentime').textContent = `Time: ${myButton.textContent}`
+                    }) //for loop to add the selected class to buttons that have been clicked on. also used this loop to update booking details
+                }//array creates time slots every 30 mins, create a button with text as the time slot
             }
         }
 
         else {
             grid.textContent = ""
             console.log("Doctor doesn't work today!")
+            document.getElementById('instructions').textContent = `This Doctor doesn't work today!`
         }
     } //using find we can match doctorID and workday if both doc and id chose is found we print that the doc works if not doc doesnt work
 
 }
 
 dateselected.addEventListener('change', loadtimeslots)
-doctorselected.addEventListener('change', loadtimeslots)
+dateselected.addEventListener('change', () => document.getElementById('chosendate').textContent = `Date: ${dateselected.value}`)
+doctorselected.addEventListener('change', loadtimeslots) 
+doctorselected.addEventListener('change', () => document.getElementById('chosendoc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`)
+document.getElementById('fullname').addEventListener('input', () => document.getElementById('chosenname').textContent = `Patient Name: ${fullname.value}`);
 }
 
 loaddocinfo()
 
-clock = "09:30"
-clock1 = "12:30"
-
-console.log(toMinutes(clock, clock1));
