@@ -13,6 +13,10 @@ document.getElementById('signin').addEventListener('click', async () => {
         body: JSON.stringify({ email, password })
     });
 
-    const result = await response.json();
-    console.log(result.message);
+    if (response.ok) {
+    window.location.href = 'staff.html';
+    } 
+    
+    else {
+    alert('Invalid login');}
 });

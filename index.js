@@ -53,16 +53,18 @@ app.get('/api/appointments', (req, res) => { //route with appointments
 
 });
 
-app.get('/api/employees', (req, res) => { //route with employees
-    try {
-        const employeesres = db.prepare(`SELECT * FROM employees`).all()
-        res.json(employeesres)
-    }
+app.post('/api/login', (req, res) => {
+    const { email, password } = req.body;
 
-    catch(error) {
-        res.status(500).json({ error : error.message });
-    }
+    const employee = db.prepare(
+        'SELECT * FROM employees WHERE Employee_email = ? AND Employee_password = ?'
+    ).get(email, password);
 
+    if (employee) {
+        res.json({ message: 'Logged in!' });
+    } else {
+        res.status(401).json({ message: 'Invalid login' });
+    }
 });
 
 app.get('/api/doctors-with-appointment', (req, res) => {
