@@ -1,11 +1,8 @@
 let appointment = []; 
-async function loadOrders() { 
-    const appointmentresponse = await fetch('/api/doctors-with-appointment');
-    const rows = await appointmentresponse.json();
-    
-    appointment = rows;
 
 
+
+function loadAppointments(rows) {
     const tbody = document.getElementById('appointment-body');
     tbody.innerHTML = '';
 
@@ -62,8 +59,47 @@ async function loadOrders() {
         then appended the cell to the end of the table row */
 
         tbody.appendChild(tr);
+
+        
     });
 }
+
+function populateDoctorFilter(rows) {
+    const select = document.getElementById('doctorFilter');
+    const currentValue = select.value;
+
+    const doctors = [...new Set(rows.map(row => row.Name))];
+    select.innerHTML = '<option value="all">All Doctors</option>';
+
+    doctors.forEach(name => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
+    // Keep the selected doctor after editing record reload
+    if (doctors.includes(currentValue)) {
+        select.value = currentValue;
+}
+}
+
+function applyDoctorFilter() {
+    const selected = document.getElementById('doctorFilter').value;
+    const filtered = selected === 'all'
+        ? appointment : appointment.filter(row => row.Name === selected);
+    loadAppointments(filtered);
+}
+
+
+async function loadOrders() { 
+    const appointmentresponse = await fetch('/api/doctors-with-appointment');
+    const rows = await appointmentresponse.json();
+    appointment = rows;
+    populateDoctorFilter(rows);
+    applyDoctorFilter();
+   
+   
+};
 
 
 
@@ -104,7 +140,14 @@ document.getElementById('editForm').addEventListener('submit', async (event) => 
         const err = await response.json();
         alert(err.error);
     }
+
+
+
+
+    
 });
+
+document.getElementById('doctorFilter').addEventListener('change', applyDoctorFilter);
 
 document.getElementById('appointment-body').addEventListener('click', (event) => {
     const btn = event.target.closest('.edit-btn');
