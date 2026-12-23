@@ -143,6 +143,57 @@ dateselected.addEventListener('change', () => document.getElementById('chosendat
 doctorselected.addEventListener('change', loadtimeslots) 
 doctorselected.addEventListener('change', () => document.getElementById('chosendoc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`)
 document.getElementById('fullname').addEventListener('input', () => document.getElementById('chosenname').textContent = `Patient Name: ${fullname.value}`);
+
+document.getElementById('confirm-btn').addEventListener('click', async () =>
+{
+    const grid = document.getElementById('time-slots-grid');
+    const selectedBtn = grid.querySelector('.time-slot.selected');
+    const name = document.getElementById('fullname').value.trim();
+    const phoneno = document.getElementById('phonenum').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const reason = document.getElementById('reason').value;
+
+    if (!name || !phoneno || !email || !reason || !dateselected.value || !doctorselected.value || !selectedBtn) {
+        alert('All details are required :)')
+        return
+    }
+
+    const data = {
+        DoctorID: doctorselected.value,
+        Patient_name: name,
+        Patient_phoneno: phoneno,
+        Patient_email: email,
+        Appointment_date: dateselected.value,
+        Time_slot: selectedBtn.textContent,
+        Visit_reason: reason
+    };
+
+    const response = await fetch('/api/appointments-send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+
+
+    if (response.ok) {
+        document.getElementById('fullname').value = '';
+        document.getElementById('chosenname').textContent = 'Patient Name:';
+        document.getElementById('chosentime').textContent = 'Time:';
+        document.getElementById('email').textContent = '';
+        document.getElementById('phonenum').textContent = '';
+        document.getElementById('reason').textContent = '';
+        await loadBooked();
+        loadtimeslots();
+}   
+    else {
+        const err = await response.json();
+        alert(err.error);
+    }
+
+});
+
+
+
 }
 
 loaddocinfo()

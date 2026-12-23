@@ -17,13 +17,64 @@
                 <li><a href="main.html#about">About</a></li>
                 <li><a href="main.html#ourdoctors">Our Doctors</a></li>
                 <li><a href="booking.html" class="book_appointment">Book Appointment</a></li>
-                <li><a href="staff-login.html" class="staff_login">Staff Login</a></li>
+                <li><a href="staff-login.html" class="staff_login">Staff Logout</a></li>
             </ul>
         </nav>
     </header>
 
+    <div class="mainpage">
+        <div class="heading">
+            <h1>Appointment Schedule</h1>
+            <div class="buttons">
+            
+            <button>Doctor Schedules</button>
+            </div>
+        </div>
+    </div>
 
 
+    <div class="appointmentinfos">
+        <table id="apointmenttable">
+            <thead>
+            <tr id="tablheads">
+                <th>Time</th>
+                <th>Date</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Status</th>
+                
+            </tr>
+            </thead>
+
+            <tbody id="appointment-body">
+            <tr>
+                       
+
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div id="formsection" class="formsection">
+        <form id="editForm" hidden>
+            <input type="hidden" id="editId">
+            <input type="text" id="editName" required>
+            <input type="date" id="editDate" required>
+            <input type="text" id="editTime" required>
+            <select id="editStatus">
+                <option>Booked</option>
+                <option>Complete</option>
+                <option>Cancelled</option>
+            </select>
+            <button type="submit">Save</button>
+            <button type="button" id="cancelEdit">Cancel</button>
+        </form>
+    </div>
+
+    
+
+    <script src="staff.js"></script>
 
     
 </body>
