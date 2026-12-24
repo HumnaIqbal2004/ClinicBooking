@@ -51,7 +51,7 @@ th {
     border: none;
     cursor: pointer;
     font-size: 1.1rem;
-    color: #555;
+    color: #8BA3C5;
 }
 
 .action-btn:hover {
@@ -67,4 +67,13 @@ th {
 #doctorFilter {
     padding: 0.5rem;
     font-size: 1rem;
+}
+
+.mainpage {
+    background-color: #495B7D;
+}
+
+.appointmentinfos{
+    
+    padding: 10px;
 }

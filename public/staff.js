@@ -147,6 +147,10 @@ document.getElementById('editForm').addEventListener('submit', async (event) => 
     
 });
 
+document.getElementById('cancelEdit').addEventListener('click', () => {
+    document.getElementById('editForm').hidden = true;
+});
+
 document.getElementById('doctorFilter').addEventListener('change', applyDoctorFilter);
 
 document.getElementById('appointment-body').addEventListener('click', (event) => {

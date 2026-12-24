@@ -1,5 +1,8 @@
-.body {
+body {
     background-color: #495B7D;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .main-booking {
@@ -7,6 +10,11 @@
     margin: 0 auto;
     padding: 2rem 1.5rem 4rem;
     background: #8ba3c5;
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+
 
 }
 
@@ -28,6 +36,10 @@
     color: #23354d;
     font-size: 0.95rem;
     line-height: 1.5;
+}
+
+.booking-form[hidden] {
+    display: none;
 }
 
 .booking-form {
@@ -125,6 +137,33 @@
     margin: 0.3rem 0;
     font-size: 0.88rem;
     color: #f0ecdd;
+}
+
+.booking-confirmed {
+    max-width: 480px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #f0ecdd;
+    border: 1px solid #23354d;
+    border-radius: 10px;
+    text-align: center;
+    color: #23354d;
+}
+
+.booking-confirmed h2 {
+    color: #02122f;
+    margin-bottom: 0.75rem;
+}
+
+.booking-confirmed p {
+    margin: 0.4rem 0;
+    font-size: 0.95rem;
+}
+
+.booking-confirmed .confirm-btn {
+    width: auto;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.5rem;
 }
 
 .confirm-btn {

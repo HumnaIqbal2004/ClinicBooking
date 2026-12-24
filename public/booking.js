@@ -176,19 +176,25 @@ document.getElementById('confirm-btn').addEventListener('click', async () =>
 
 
     if (response.ok) {
-        document.getElementById('fullname').value = '';
-        document.getElementById('chosenname').textContent = 'Patient Name:';
-        document.getElementById('chosentime').textContent = 'Time:';
-        document.getElementById('email').textContent = '';
-        document.getElementById('phonenum').textContent = '';
-        document.getElementById('reason').textContent = '';
-        await loadBooked();
-        loadtimeslots();
-}   
+    // Fill in the confirmation details
+        document.getElementById('confirmed-doc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`;
+        document.getElementById('confirmed-date').textContent = `Date: ${data.Appointment_date}`;
+        document.getElementById('confirmed-time').textContent = `Time: ${data.Time_slot}`;
+        document.getElementById('confirmed-name').textContent = `Patient Name: ${data.Patient_name}`;
+
+        
+        document.querySelector('.booking-form').hidden = true;
+        document.getElementById('booking-confirmed').hidden = false;
+
+    }   
     else {
         const err = await response.json();
         alert(err.error);
     }
+
+    document.getElementById('book-another-btn').addEventListener('click', () => {
+    window.location.reload();
+});
 
 });
 
