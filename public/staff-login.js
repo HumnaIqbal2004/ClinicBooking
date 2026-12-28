@@ -3,7 +3,7 @@ document.getElementById('signin').addEventListener('click', async () => {
     const password = document.getElementById('password').value;
 
     if (email === '' || password === '') {
-        console.log('Please fill in both fields');
+        alert('Please fill in both fields');
         return;
     }
 
