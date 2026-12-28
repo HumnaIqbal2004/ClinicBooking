@@ -9,7 +9,8 @@ async function loadDoctors() {
     const docselect = document.getElementById('doctors')
 
     doctorresults.forEach(doctorresult => { 
-        option = document.createElement('option')
+        const option = document.createElement('option');
+        
         option.value = `${doctorresult.DoctorID}`
         option.textContent = `${doctorresult.Name}`
         docselect.appendChild(option);
@@ -28,12 +29,14 @@ loadDoctors()
 const dateselected = document.getElementById('selecteddate')
 const doctorselected = document.getElementById('doctors')
 
+//Concerting a YYYY-MM-DD date string to a weekday name matching doctor_schedule table
 function weekday(element) {
-    days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
     let converted_date = new Date(element + 'T00:00:00')
+    //appended T00:00:00 so JS parses in local time
 
-    almostconverted = converted_date.getDay()
+    const almostconverted = converted_date.getDay()
     const weekdaycnvrt = days[almostconverted]
     return weekdaycnvrt
     
@@ -54,8 +57,8 @@ function toMinutes(Start_time, End_time) {
     let End_time_added = (end_hours * 60) + end_mins
     const slot = [ ]
     for (let i = Start_time_added ; i < End_time_added ; i = i + 30) {
-        hour = Math.floor(i / 60)
-        min = i % 60
+        let hour = Math.floor(i / 60)
+        let min = i % 60
         
         min = String(min).padStart(2, '0')
         hour = String(hour).padStart(2, '0')
@@ -69,7 +72,9 @@ function toMinutes(Start_time, End_time) {
     return slot
     
     
-} //function splits time first part -> hours, second part -> mins. hours converted to mins + mins.
+}
+
+//function splits time first part -> hours, second part -> mins. hours converted to mins + mins.
 //loop prints out the numbers back to hh:mm format every 30 mins that pass
 
 async function loaddocinfo() {
@@ -192,11 +197,14 @@ document.getElementById('confirm-btn').addEventListener('click', async () =>
         alert(err.error);
     }
 
-    document.getElementById('book-another-btn').addEventListener('click', () => {
-    window.location.reload();
-});
+    });
 
-});
+    // Reload page to reset the form for another booking
+    document.getElementById('book-another-btn').addEventListener('click', () => {
+        window.location.reload();
+    });
+
+
 
 
 
