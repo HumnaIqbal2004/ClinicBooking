@@ -80,13 +80,23 @@ ORDER BY a.Appointment_date, a.Time_slot;`;
     
 });
 
-
+function getTodayDateString() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
 
 app.post('/api/appointments-send', (req, res) => {
     const {DoctorID, Patient_name, Patient_phoneno, Patient_email, Appointment_date, Time_slot, Visit_reason} = req.body;
 
     if (!Patient_name || !DoctorID || !Patient_phoneno || !Patient_email || !Appointment_date || !Time_slot || !Visit_reason) {
         return res.status(400).json({ error: 'All fields are required :(' })
+    }
+
+    if (Appointment_date < getTodayDateString()) {
+        return res.status(400).json({ error: 'Cannot book a date in the past' });
     }
 
     try {

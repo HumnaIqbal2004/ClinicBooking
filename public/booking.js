@@ -27,6 +27,17 @@ loadDoctors()
 
 
 const dateselected = document.getElementById('selecteddate')
+//Build today's local date as YYYY-MM-DD
+function getTodayDateString() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+// Disable past dates in the date picker calendar
+dateselected.min = getTodayDateString();
+
 const doctorselected = document.getElementById('doctors')
 
 //Concerting a YYYY-MM-DD date string to a weekday name matching doctor_schedule table
@@ -88,7 +99,14 @@ bookedappointmentresults = await bookedappointment.json()
 
 function loadtimeslots() {
     if (dateselected.value !== "" && doctorselected.value !== "" && doctorselected.value !== "default")
-    {
+    {   
+
+        if (dateselected.value < getTodayDateString()) {
+            grid.textContent = "";
+            instructions.textContent = "Please choose today or a future date.";
+            return;
+        }
+
         const doctorschd = doctorscheduleresults.find(row => (row.DoctorID == doctorselected.value && row.Work_days == weekday(dateselected.value)))
         const grid = document.getElementById('time-slots-grid')
         const instructions = document.getElementById('instructions')
@@ -157,6 +175,11 @@ document.getElementById('confirm-btn').addEventListener('click', async () =>
     const phoneno = document.getElementById('phonenum').value.trim();
     const email = document.getElementById('email').value.trim();
     const reason = document.getElementById('reason').value;
+
+    if (dateselected.value < getTodayDateString()) {
+        alert('Cannot book a date in the past');
+        return;
+    }
 
     if (!name || !phoneno || !email || !reason || !dateselected.value || !doctorselected.value || !selectedBtn) {
         alert('All details are required :)')
