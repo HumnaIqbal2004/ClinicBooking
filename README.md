@@ -10,11 +10,11 @@ A full-stack clinic appointment scheduling web application
 ---
 ## **Technical Specification**
 
-●Front-End: HTML5, CSS3 (Flexbox & Grid, responsive desktop/tablet/mobile), JavaScript (fetch() with async/await)
-●Back-End: Node.js + Express (express.static, express.json)
-●Database Management System: SQLite via better-sqlite3
-●Database File: clinic.db 
-●Local Server Port: 3000 (http://localhost:3000)
+●Front-End: HTML5, CSS3 (Flexbox & Grid, responsive desktop/tablet/mobile), JavaScript (fetch() with async/await) <br>
+●Back-End: Node.js + Express (express.static, express.json) <br>
+●Database Management System: SQLite via better-sqlite3 <br>
+●Database File: clinic.db <br>
+●Local Server Port: 3000 (http://localhost:3000) <br>
 
 ---
 
@@ -46,7 +46,11 @@ Defines project metadata and Node.js dependencies (express, better-sqlite3).
 ---
 
 ## **⚡ Installation Guide**
-● Prerequisites: Node.js (LTS recommended, includes npm) and Git.
+● Prerequisites: 
+Node.js (LTS) — https://nodejs.org/ <br>
+npm install (to install express and better-sqlite3) <br>
+node index.js (to start the server) <br>
+http://localhost:3000 (to open the app) <br>
 
 ● **Step 1:** Clone the repository
 ```bash
