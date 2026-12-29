@@ -78,7 +78,7 @@ Tab 1 succeeds -> Tab 2 is met with a (Slot is already booked error)
 
 ●**Test Case 4:** Staff Login Validation
 Employees table contains a list of valid emails and password
-For the sake of this test use:
+For the sake of this test use: <br>
       **Email: doctor1@gmail.com and Password: doctor1password**
 The above combination should redirect to Staff dashboard
 Otherwise, invalid login combination alert 
