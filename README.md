@@ -43,6 +43,8 @@ Defines project metadata and Node.js dependencies (express, better-sqlite3).
 **● staff.html / staff.css / staff.js** — Staff schedule table with live doctor filtering and inline appointment editing (PUT /api/appointments/:id). <br>
 **● shared-style.css** — Shared navigation, footer, and base styling. <br>
 
+5) SQL files- sql commands in txt format (for referential purposes)
+
 ---
 
 ## **⚡ Installation Guide**
