@@ -60,7 +60,7 @@ git clone https://github.com/HumnaIqbal2004/ClinicBooking.git
 cd ClinicBooking
 ```
 
-● **Step 2:** Install dependencies
+● **Step 2:** Install dependencies (note better-sqlite requires visual studio build tools)
 
 ● **Step 3:** Start the Express Server
 
