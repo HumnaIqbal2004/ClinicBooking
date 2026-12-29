@@ -1,12 +1,9 @@
-let appointment = []; 
-
-
 
 function loadAppointments(rows) {
     const tbody = document.getElementById('appointment-body');
     tbody.innerHTML = '';
 
-    rows.forEach(row => { //loops through every fetched row creates a table row
+    rows.forEach(row => { //loops through every fetched row creates one table row per appointment
         const tr = document.createElement('tr');
         
         [row.Time_slot, row.Appointment_date, row.Patient_name , row.Name].forEach(value => {
