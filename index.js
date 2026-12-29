@@ -45,7 +45,7 @@ app.get('/api/doctor_schedule', (req, res) => { //route with doctor_schedule
 
 app.get('/api/appointments', (req, res) => { //route with appointments
     try {
-        const appointmentres = db.prepare(`SELECT DoctorID, Appointment_date, Time_slot,Status FROM appointments WHERE Status = 'Scheduled'`).all()
+        const appointmentres = db.prepare(`SELECT DoctorID, Appointment_date, Time_slot,Status FROM appointments WHERE Status != 'Cancelled'`).all()
         res.json(appointmentres)
     }
 

@@ -167,8 +167,8 @@ doctorselected.addEventListener('change', loadtimeslots)
 doctorselected.addEventListener('change', () => document.getElementById('chosendoc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`)
 document.getElementById('fullname').addEventListener('input', () => document.getElementById('chosenname').textContent = `Patient Name: ${fullname.value}`);
 
-document.getElementById('confirm-btn').addEventListener('click', async () =>
-{
+const confirmBtn = document.getElementById('confirm-btn');
+confirmBtn.addEventListener('click', async () => {
     const grid = document.getElementById('time-slots-grid');
     const selectedBtn = grid.querySelector('.time-slot.selected');
     const name = document.getElementById('fullname').value.trim();
@@ -182,8 +182,8 @@ document.getElementById('confirm-btn').addEventListener('click', async () =>
     }
 
     if (!name || !phoneno || !email || !reason || !dateselected.value || !doctorselected.value || !selectedBtn) {
-        alert('All details are required :)')
-        return
+        alert('All details are required :)');
+        return;
     }
 
     const data = {
@@ -196,31 +196,33 @@ document.getElementById('confirm-btn').addEventListener('click', async () =>
         Visit_reason: reason
     };
 
-    const response = await fetch('/api/appointments-send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    });
+    confirmBtn.disabled = true;
+    try {
+        const response = await fetch('/api/appointments-send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
 
+        if (response.ok) {
+            document.getElementById('confirmed-doc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`;
+            document.getElementById('confirmed-date').textContent = `Date: ${data.Appointment_date}`;
+            document.getElementById('confirmed-time').textContent = `Time: ${data.Time_slot}`;
+            document.getElementById('confirmed-name').textContent = `Patient Name: ${data.Patient_name}`;
 
-    if (response.ok) {
-    // Fill in the confirmation details
-        document.getElementById('confirmed-doc').textContent = `Doctor: ${doctorselected.selectedOptions[0].textContent}`;
-        document.getElementById('confirmed-date').textContent = `Date: ${data.Appointment_date}`;
-        document.getElementById('confirmed-time').textContent = `Time: ${data.Time_slot}`;
-        document.getElementById('confirmed-name').textContent = `Patient Name: ${data.Patient_name}`;
-
-        
-        document.querySelector('.booking-form').hidden = true;
-        document.getElementById('booking-confirmed').hidden = false;
-
-    }   
-    else {
-        const err = await response.json();
-        alert(err.error);
+            document.querySelector('.booking-intro').hidden = true;
+            document.querySelector('.booking-form').hidden = true;
+            document.getElementById('booking-confirmed').hidden = false;
+        } else {
+            const err = await response.json();
+            alert(err.error);
+            confirmBtn.disabled = false;
+        }
+    } catch (err) {
+        console.error(err);
+        confirmBtn.disabled = false;
     }
-
-    });
+});
 
     // Reload page to reset the form for another booking
     document.getElementById('book-another-btn').addEventListener('click', () => {
