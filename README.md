@@ -50,7 +50,7 @@ Defines project metadata and Node.js dependencies (express, better-sqlite3).
 ## **⚡ Installation Guide**
 ● Prerequisites: 
 Node.js (LTS) — https://nodejs.org/ <br>
-npm install (to install express and better-sqlite3) <br>
+npm install (to install express and better-sqlite3) [note better-sqlite requires visual studio build tools]<br>
 node index.js (to start the server) <br>
 http://localhost:3000 (to open the app) <br>
 
@@ -60,7 +60,7 @@ git clone https://github.com/HumnaIqbal2004/ClinicBooking.git
 cd ClinicBooking
 ```
 
-● **Step 2:** Install dependencies (note better-sqlite requires visual studio build tools)
+● **Step 2:** Install dependencies 
 
 ● **Step 3:** Start the Express Server
 
